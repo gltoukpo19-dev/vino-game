@@ -12,19 +12,83 @@ export const TESTAMENTS: { key: Testament; label: string }[] = [
   { key: "NT", label: "Nouveau Testament" },
 ];
 
+/** Ancien Testament : 46 livres (canon de la tradition catholique). */
+/** Nouveau Testament : 27 livres (4 évangiles, Actes, 21 épîtres, Apocalypse). */
 export const BOOKS: { name: string; testament: Testament; chapters: number }[] = [
+  // Ancien Testament (46)
   { name: "Genèse", testament: "AT", chapters: 50 },
   { name: "Exode", testament: "AT", chapters: 40 },
   { name: "Lévitique", testament: "AT", chapters: 27 },
+  { name: "Nombres", testament: "AT", chapters: 36 },
+  { name: "Deutéronome", testament: "AT", chapters: 34 },
+  { name: "Josué", testament: "AT", chapters: 24 },
+  { name: "Juges", testament: "AT", chapters: 21 },
+  { name: "Ruth", testament: "AT", chapters: 4 },
+  { name: "1 Samuel", testament: "AT", chapters: 31 },
+  { name: "2 Samuel", testament: "AT", chapters: 24 },
+  { name: "1 Rois", testament: "AT", chapters: 22 },
+  { name: "2 Rois", testament: "AT", chapters: 25 },
+  { name: "1 Chroniques", testament: "AT", chapters: 29 },
+  { name: "2 Chroniques", testament: "AT", chapters: 36 },
+  { name: "Esdras", testament: "AT", chapters: 10 },
+  { name: "Néhémie", testament: "AT", chapters: 13 },
+  { name: "Tobie", testament: "AT", chapters: 14 },
+  { name: "Judith", testament: "AT", chapters: 16 },
+  { name: "Esther", testament: "AT", chapters: 16 },
+  { name: "Job", testament: "AT", chapters: 42 },
   { name: "Psaumes", testament: "AT", chapters: 150 },
   { name: "Proverbes", testament: "AT", chapters: 31 },
+  { name: "Ecclésiaste", testament: "AT", chapters: 12 },
+  { name: "Cantique des Cantiques", testament: "AT", chapters: 8 },
+  { name: "Sagesse", testament: "AT", chapters: 19 },
+  { name: "Siracide", testament: "AT", chapters: 51 },
   { name: "Ésaïe", testament: "AT", chapters: 66 },
+  { name: "Jérémie", testament: "AT", chapters: 52 },
+  { name: "Lamentations", testament: "AT", chapters: 5 },
+  { name: "Baruch", testament: "AT", chapters: 6 },
+  { name: "Ézéchiel", testament: "AT", chapters: 48 },
+  { name: "Daniel", testament: "AT", chapters: 14 },
+  { name: "Osée", testament: "AT", chapters: 14 },
+  { name: "Joël", testament: "AT", chapters: 4 },
+  { name: "Amos", testament: "AT", chapters: 9 },
+  { name: "Abdias", testament: "AT", chapters: 1 },
+  { name: "Jonas", testament: "AT", chapters: 4 },
+  { name: "Michée", testament: "AT", chapters: 7 },
+  { name: "Nahum", testament: "AT", chapters: 3 },
+  { name: "Habacuc", testament: "AT", chapters: 3 },
+  { name: "Sophonie", testament: "AT", chapters: 3 },
+  { name: "Aggée", testament: "AT", chapters: 2 },
+  { name: "Zacharie", testament: "AT", chapters: 14 },
+  { name: "Malachie", testament: "AT", chapters: 3 },
+  { name: "1 Maccabées", testament: "AT", chapters: 16 },
+  { name: "2 Maccabées", testament: "AT", chapters: 15 },
+  // Nouveau Testament (27)
   { name: "Matthieu", testament: "NT", chapters: 28 },
   { name: "Marc", testament: "NT", chapters: 16 },
   { name: "Luc", testament: "NT", chapters: 24 },
   { name: "Jean", testament: "NT", chapters: 21 },
   { name: "Actes", testament: "NT", chapters: 28 },
   { name: "Romains", testament: "NT", chapters: 16 },
+  { name: "1 Corinthiens", testament: "NT", chapters: 16 },
+  { name: "2 Corinthiens", testament: "NT", chapters: 13 },
+  { name: "Galates", testament: "NT", chapters: 6 },
+  { name: "Éphésiens", testament: "NT", chapters: 6 },
+  { name: "Philippiens", testament: "NT", chapters: 4 },
+  { name: "Colossiens", testament: "NT", chapters: 4 },
+  { name: "1 Thessaloniciens", testament: "NT", chapters: 5 },
+  { name: "2 Thessaloniciens", testament: "NT", chapters: 3 },
+  { name: "1 Timothée", testament: "NT", chapters: 6 },
+  { name: "2 Timothée", testament: "NT", chapters: 4 },
+  { name: "Tite", testament: "NT", chapters: 3 },
+  { name: "Philémon", testament: "NT", chapters: 1 },
+  { name: "Hébreux", testament: "NT", chapters: 13 },
+  { name: "Jacques", testament: "NT", chapters: 5 },
+  { name: "1 Pierre", testament: "NT", chapters: 5 },
+  { name: "2 Pierre", testament: "NT", chapters: 3 },
+  { name: "1 Jean", testament: "NT", chapters: 5 },
+  { name: "2 Jean", testament: "NT", chapters: 1 },
+  { name: "3 Jean", testament: "NT", chapters: 1 },
+  { name: "Jude", testament: "NT", chapters: 1 },
   { name: "Apocalypse", testament: "NT", chapters: 22 },
 ];
 
@@ -61,6 +125,11 @@ export const DEFAULT_SPEED_RULES: SpeedRules = {
 export const DEFAULT_BASE_POINTS = 100;
 export const DEFAULT_TIME_LIMIT = 20;
 export const DEFAULT_SCROLL_BONUS = 300;
+
+/** Titre de distinction pour un livre (ou groupe) ; titre générique si non défini. */
+export function distinctionTitleOf(group: string): string {
+  return DISTINCTION_TITLES[group] ?? `Connaisseur de ${group}`;
+}
 
 /** Regroupe les quatre évangiles pour les distinctions. */
 export function distinctionGroup(book: string): string {

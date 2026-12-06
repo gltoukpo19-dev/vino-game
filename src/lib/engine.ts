@@ -15,7 +15,7 @@ import type { Scope, SpeedRules } from "@/db/schema";
 import {
   AVATAR_KEYS,
   COLLECTIVE_MESSAGE,
-  DISTINCTION_TITLES,
+  distinctionTitleOf,
   ENCOURAGEMENTS,
   VERSES,
   distinctionGroup,
@@ -999,8 +999,8 @@ export async function buildGameState(code: string, token: string | null) {
       if (!p || p.status !== "active") continue;
       let best: [string, number] | null = null;
       for (const entry of m) if (!best || entry[1] > best[1]) best = entry;
-      if (best && best[1] >= 2 && DISTINCTION_TITLES[best[0]]) {
-        distinctions.push({ playerId: pid, name: p.name, avatar: p.avatar, title: DISTINCTION_TITLES[best[0]], count: best[1] });
+      if (best && best[1] >= 2) {
+        distinctions.push({ playerId: pid, name: p.name, avatar: p.avatar, title: distinctionTitleOf(best[0]), count: best[1] });
       }
     }
     distinctions.sort((a, b) => b.count - a.count);

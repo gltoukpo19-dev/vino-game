@@ -1,25 +1,50 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const SOURCES = ["/logo-vino.png", "/logo-vino.jpg", "/logo-vino.jpeg", "/logo-vino.webp"];
+
+/** Vérifie qu'une image se charge réellement (évite les images cassées). */
+function probe(src: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img.naturalWidth > 0);
+    img.onerror = () => resolve(false);
+    img.src = src;
+  });
+}
 
 /**
  * Logo officiel VINO-ESVI. Place le fichier officiel dans /public (logo-vino.png ou .jpg) :
  * il est utilisé automatiquement. Sinon, une reproduction vectorielle est affichée.
  */
 export function LogoMark({ size = 96, className = "" }: { size?: number; className?: string }) {
-  const [index, setIndex] = useState(0);
-  if (index >= SOURCES.length) return <LogoSvg size={size} className={className} />;
+  const [src, setSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      for (const candidate of SOURCES) {
+        if (await probe(candidate)) {
+          if (!cancelled) setSrc(candidate);
+          return;
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!src) return <LogoSvg size={size} className={className} />;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={SOURCES[index]}
+      src={src}
       alt="Logo officiel VINO-ESVI"
       width={size}
       height={size}
       className={`object-contain drop-shadow-[0_0_28px_rgba(245,197,66,0.35)] ${className}`}
-      onError={() => setIndex((i) => i + 1)}
     />
   );
 }

@@ -148,7 +148,7 @@ export function GameWizard({ onCreated }: { onCreated: (id: number) => void }) {
                 }`}
               >
                 <span className="block font-display text-lg font-bold">{t.label}</span>
-                <span className="text-sm text-white/70">{t.key === "AT" ? "Genèse – Ésaïe" : "Matthieu – Apocalypse"}</span>
+                <span className="text-sm text-white/70">{t.key === "AT" ? "46 livres · Genèse – Malachie" : "27 livres · Matthieu – Apocalypse"}</span>
               </button>
             ))}
           </div>
