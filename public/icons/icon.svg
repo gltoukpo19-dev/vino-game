@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#1e4fd8"/>
+      <stop offset="0.55" stop-color="#0a1433"/>
+      <stop offset="1" stop-color="#050b1f"/>
+    </radialGradient>
+    <radialGradient id="bead" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#d9a46a"/>
+      <stop offset="0.6" stop-color="#8a5a2b"/>
+      <stop offset="1" stop-color="#4a2a10"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset="0.5" stop-color="#f5c542"/>
+      <stop offset="1" stop-color="#b7791f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g>
+    <circle cx="256" cy="256" r="182" fill="none" stroke="#f5c542" stroke-opacity="0.25" stroke-width="2"/>
+  </g>
+  <g id="beads"></g>
+  <g fill="url(#bead)" stroke="#3b1f0b" stroke-width="2">
+    <circle cx="256" cy="52" r="15"/><circle cx="312" cy="59" r="15"/><circle cx="363" cy="83" r="15"/><circle cx="405" cy="121" r="15"/><circle cx="433" cy="171" r="15"/><circle cx="446" cy="227" r="15"/><circle cx="446" cy="285" r="15"/><circle cx="433" cy="341" r="15"/><circle cx="405" cy="391" r="15"/><circle cx="363" cy="429" r="15"/><circle cx="312" cy="453" r="15"/><circle cx="256" cy="460" r="15"/><circle cx="200" cy="453" r="15"/><circle cx="149" cy="429" r="15"/><circle cx="107" cy="391" r="15"/><circle cx="79" cy="341" r="15"/><circle cx="66" cy="285" r="15"/><circle cx="66" cy="227" r="15"/><circle cx="79" cy="171" r="15"/><circle cx="107" cy="121" r="15"/><circle cx="149" cy="83" r="15"/><circle cx="200" cy="59" r="15"/>
+  </g>
+  <circle cx="256" cy="256" r="128" fill="#0a1433" stroke="url(#gold)" stroke-width="8"/>
+  <rect x="242" y="150" width="28" height="150" rx="8" fill="url(#gold)"/>
+  <rect x="186" y="200" width="140" height="28" rx="8" fill="url(#gold)"/>
+  <circle cx="256" cy="214" r="9" fill="#ffffff" fill-opacity="0.85"/>
+  <text x="256" y="356" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="url(#gold)" letter-spacing="2">VINO-ESVI</text>
+</svg>

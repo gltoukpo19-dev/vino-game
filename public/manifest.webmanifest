@@ -1,0 +1,19 @@
+{
+  "name": "VINO Game – Recevoir un souvenir du ministère",
+  "short_name": "VINO Game",
+  "description": "Jeux bibliques interactifs en simultané – VINO-ESVI, VIE NOUVELLE – ESPÉRANCE VIVANTE.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050b1f",
+  "theme_color": "#0a1433",
+  "lang": "fr",
+  "categories": ["education", "games", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
